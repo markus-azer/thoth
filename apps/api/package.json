@@ -22,7 +22,7 @@
 		"@modelcontextprotocol/sdk": "1.32.2",
 		"@opentelemetry/auto-instrumentations-node": "0.83.1",
 		"@opentelemetry/sdk-node": "0.301.2",
-		"@promster/express": "16.0.1",
+		"@promster/express": "16.0.2",
 		"@thoth/core": "workspace:*",
 		"@thoth/genui": "workspace:*",
 		"@thoth/utils": "workspace:*",
