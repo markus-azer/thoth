@@ -16,6 +16,6 @@ overrides:
   vite: 8.3.8
   body-parser: 2.4.0
   undici: 8.13.1
-  fast-uri: 4.2.3
+  fast-uri: 4.2.4
   ip-address: 10.7.6
   systeminformation: 5.33.25
