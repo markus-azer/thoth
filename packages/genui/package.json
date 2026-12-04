@@ -19,7 +19,7 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"@openuidev/lang-core": "1.1.1",
+		"@openuidev/lang-core": "1.2.0",
 		"@thoth/utils": "workspace:*"
 	},
 	"devDependencies": {
