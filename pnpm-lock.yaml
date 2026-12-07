@@ -189,7 +189,7 @@ overrides:
   undici: 8.14.0
   fast-uri: 4.2.4
   ip-address: 10.7.7
-  systeminformation: 5.33.30
+  systeminformation: 5.33.31
 
 importers:
 
@@ -6024,8 +6024,8 @@ packages:
     peerDependencies:
       express: '>=4.0.0 || >=5.0.0-beta'
 
-  systeminformation@5.33.30:
-    resolution: {integrity: sha512-T3gfaqLhyQpPLvFlP1Kfrr68ur0f1K2WiQ80MCsSt7BQfBUiBHxA2ME6k/KcTdN6FDDGSiFT5DWKsKTE2LLR1w==}
+  systeminformation@5.33.31:
+    resolution: {integrity: sha512-TZS9xN3eil3Et4jPOk7Sn7/d1oMoH7yV2Zz6pT7qhyhfTu6CdGNOl9QY6JtXoZGxyH/M2Y7OpbnHaMSxy9v8jA==}
     engines: {node: '>=10.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
@@ -6897,7 +6897,7 @@ snapshots:
       object-treeify: 1.1.33
       open: 8.4.2
       picomatch: 4.0.7
-      systeminformation: 5.33.30
+      systeminformation: 5.33.31
       undici: 8.14.0
       which: 4.0.0
       yocto-spinner: 1.2.2
@@ -7692,7 +7692,7 @@ snapshots:
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/instrumentation': 0.301.2(@opentelemetry/api@1.10.0)(supports-color@7.2.0)
-      systeminformation: 5.33.30
+      systeminformation: 5.33.31
     transitivePeerDependencies:
       - supports-color
 
@@ -11901,7 +11901,7 @@ snapshots:
       express: 5.3.0(supports-color@7.2.0)
       swagger-ui-dist: 5.32.8
 
-  systeminformation@5.33.30: {}
+  systeminformation@5.33.31: {}
 
   tagged-tag@1.0.0: {}
 
