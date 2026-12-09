@@ -13,7 +13,7 @@
 	},
 	"dependencies": {
 		"@openuidev/react-lang": "1.2.0",
-		"@reduxjs/toolkit": "2.14.0",
+		"@reduxjs/toolkit": "2.16.0",
 		"@thoth/genui": "workspace:*",
 		"@thoth/ui": "workspace:*",
 		"@thoth/utils": "workspace:*",
