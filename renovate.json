@@ -6,6 +6,7 @@
 	"semanticCommitScope": "deps",
 	"minimumReleaseAge": "7 days",
 	"prConcurrentLimit": 5,
+	"schedule": ["before 6am on monday"],
 	"postUpdateOptions": ["pnpmDedupe"],
 	"platformAutomerge": true,
 	"fetchChangeLogs": "off",
@@ -16,10 +17,6 @@
 		"groupName": "security"
 	},
 	"packageRules": [
-		{
-			"matchUpdateTypes": ["patch"],
-			"automerge": true
-		},
 		{
 			"description": "1.7 needs a schema migration and code changes. Revisit with GHSA-p2fr-6hmx-4528.",
 			"matchPackageNames": ["better-auth", "@better-auth/*"],
@@ -42,6 +39,11 @@
 			"groupName": "opentelemetry",
 			"separateMajorMinor": false,
 			"matchPackageNames": ["@opentelemetry/*"]
+		},
+		{
+			"groupName": "all non-major",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
 		}
 	]
 }
