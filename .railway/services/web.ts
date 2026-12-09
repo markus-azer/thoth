@@ -1,10 +1,9 @@
-import { github, service } from "railway/iac";
-
-const amsterdam = "europe-west4-drams3a";
+import { service } from "railway/iac";
+import { amsterdam, repo } from "../shared.ts";
 
 export function web() {
 	return service("web", {
-		source: github("markus-azer/thoth"),
+		source: repo,
 		build: {
 			builder: "DOCKERFILE",
 			dockerfilePath: "apps/web/Dockerfile",
