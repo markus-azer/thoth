@@ -27,11 +27,9 @@ export function web() {
 		replicas: { [amsterdam]: 1 },
 		env: {
 			// biome-ignore lint/style/useNamingConvention: environment variable name
-			// biome-ignore lint/suspicious/noTemplateCurlyInString: Railway reference syntax
-			API_URL: "https://${{api.RAILWAY_PUBLIC_DOMAIN}}",
+			API_URL: "https://api.markus-azer.com",
 			// biome-ignore lint/style/useNamingConvention: environment variable name
-			// biome-ignore lint/suspicious/noTemplateCurlyInString: Railway reference syntax
-			PUBLIC_API_URL: "https://${{api.RAILWAY_PUBLIC_DOMAIN}}",
+			PUBLIC_API_URL: "https://api.markus-azer.com",
 			// biome-ignore lint/style/useNamingConvention: environment variable name
 			SITE_HANDLE: "markus-azer",
 		},
