@@ -30,8 +30,11 @@ export function api() {
 			CORS_ORIGINS: "https://markus-azer.com",
 			BETTER_AUTH_URL: "https://api.markus-azer.com",
 			LLM_MODEL: "anthropic/claude-haiku-5.5",
+			// migrate-api owns the api role password.
+			DATABASE_URL:
+				// biome-ignore lint/suspicious/noTemplateCurlyInString: Railway reference syntax
+				"postgresql://api:${{migrate-api.FLYWAY_PLACEHOLDERS_API_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/thoth",
 
-			DATABASE_URL: preserve(),
 			GITHUB_CLIENT_ID: preserve(),
 			GITHUB_CLIENT_SECRET: preserve(),
 			BETTER_AUTH_SECRET: preserve(),
