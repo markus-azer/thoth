@@ -1,10 +1,16 @@
 # Railway
 
-`railway.ts` holds the web service only. One file per service lives in `services/`.
+`railway.ts` describes the whole project. Each service has a file in `services/`.
+
+Needs the Railway CLI (`brew install railway`) and a linked project.
 
 ```sh
 railway config plan   # preview
-railway config apply  # apply, after review
+railway config apply  # apply after review
 ```
 
-Needs the Railway CLI (`brew install railway`), run from the repo root with the project linked. Secrets stay in Railway.
+Secrets are `preserve()`, so their values live only in Railway. Pipe one in:
+
+```sh
+pbpaste | railway variable set KEY --service api --stdin
+```
