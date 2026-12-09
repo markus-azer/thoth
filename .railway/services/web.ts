@@ -25,13 +25,12 @@ export function web() {
 		healthcheck: "/health",
 		healthcheckTimeout: 30,
 		replicas: { [amsterdam]: 1 },
+		// biome-ignore-start lint/style/useNamingConvention: environment variable names
 		env: {
-			// biome-ignore lint/style/useNamingConvention: environment variable name
 			API_URL: "https://api.markus-azer.com",
-			// biome-ignore lint/style/useNamingConvention: environment variable name
 			PUBLIC_API_URL: "https://api.markus-azer.com",
-			// biome-ignore lint/style/useNamingConvention: environment variable name
 			SITE_HANDLE: "markus-azer",
 		},
+		// biome-ignore-end lint/style/useNamingConvention: environment variable names
 	});
 }
