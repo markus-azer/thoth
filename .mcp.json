@@ -38,7 +38,7 @@
 		},
 		"thoth-remote": {
 			"type": "http",
-			"url": "https://markus.up.railway.app/mcp"
+			"url": "https://api.markus-azer.com/mcp"
 		},
 		"cubic": {
 			"type": "http",
