@@ -18,6 +18,11 @@
 	},
 	"packageRules": [
 		{
+			"groupName": "all non-major",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
 			"description": "1.7 needs a schema migration and code changes. Revisit with GHSA-p2fr-6hmx-4528.",
 			"matchPackageNames": ["better-auth", "@better-auth/*"],
 			"matchUpdateTypes": ["minor", "major"],
@@ -39,11 +44,6 @@
 			"groupName": "opentelemetry",
 			"separateMajorMinor": false,
 			"matchPackageNames": ["@opentelemetry/*"]
-		},
-		{
-			"groupName": "all non-major",
-			"matchUpdateTypes": ["minor", "patch"],
-			"automerge": true
 		}
 	]
 }
