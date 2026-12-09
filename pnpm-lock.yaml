@@ -205,8 +205,8 @@ importers:
         specifier: 21.2.4
         version: 21.2.4
       '@railway/cli':
-        specifier: 5.76.2
-        version: 5.76.2
+        specifier: 5.77.1
+        version: 5.77.1
       '@secretlint/secretlint-rule-preset-recommend':
         specifier: 13.1.0
         version: 13.1.0
@@ -2982,8 +2982,8 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
-  '@railway/cli@5.76.2':
-    resolution: {integrity: sha512-DXc2bJ6Gu9Z3eegZlYGK0MaKS0BRDm9lLzshb65q1TJZfsqK0BQFV7LddO+G7eh0KUUKfR/2gcUPvJy8CdGqbQ==}
+  '@railway/cli@5.77.1':
+    resolution: {integrity: sha512-p47pIqSmwLwz3ekBEDHXW1EKrWEznAm1PC/B52wzjbJvM+Aqp4fPm0wlwA53ipVNOIIxbmSJmTi/c9QT9lCzIg==}
     engines: {node: '>=16.0.0'}
     hasBin: true
 
@@ -8999,7 +8999,7 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
-  '@railway/cli@5.76.2':
+  '@railway/cli@5.77.1':
     dependencies:
       node-fetch: 3.3.2
       tar: 6.2.1
