@@ -18,9 +18,14 @@
 	},
 	"packageRules": [
 		{
-			"groupName": "all non-major",
+			"groupName": "{{updateType}}",
 			"matchUpdateTypes": ["minor", "patch"],
 			"automerge": true
+		},
+		{
+			"groupName": "dev {{updateType}}",
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["minor", "patch"]
 		},
 		{
 			"description": "1.7 needs a schema migration and code changes. Revisit with GHSA-p2fr-6hmx-4528.",
