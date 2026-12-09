@@ -45,7 +45,7 @@
 		"jscpd": "5.4.3",
 		"knip": "6.49.0",
 		"lint-staged": "17.6.2",
-		"railway": "3.19.1",
+		"railway": "3.20.3",
 		"sdd-spec-check": "0.1.1",
 		"secretlint": "14.1.0",
 		"turbo": "2.11.13",
