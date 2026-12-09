@@ -6,6 +6,7 @@
 	"semanticCommitScope": "deps",
 	"minimumReleaseAge": "7 days",
 	"prConcurrentLimit": 5,
+	"schedule": ["before 6am on monday"],
 	"postUpdateOptions": ["pnpmDedupe"],
 	"platformAutomerge": true,
 	"fetchChangeLogs": "off",
@@ -17,8 +18,14 @@
 	},
 	"packageRules": [
 		{
-			"matchUpdateTypes": ["patch"],
+			"groupName": "{{updateType}}",
+			"matchUpdateTypes": ["minor", "patch"],
 			"automerge": true
+		},
+		{
+			"groupName": "dev {{updateType}}",
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["minor", "patch"]
 		},
 		{
 			"description": "1.7 needs a schema migration and code changes. Revisit with GHSA-p2fr-6hmx-4528.",
