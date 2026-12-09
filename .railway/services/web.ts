@@ -1,10 +1,9 @@
-import { github, service } from "railway/iac";
-
-const amsterdam = "europe-west4-drams3a";
+import { service } from "railway/iac";
+import { amsterdam, repo } from "../shared.ts";
 
 export function web() {
 	return service("web", {
-		source: github("markus-azer/thoth"),
+		source: repo,
 		build: {
 			builder: "DOCKERFILE",
 			dockerfilePath: "apps/web/Dockerfile",
@@ -25,13 +24,12 @@ export function web() {
 		healthcheck: "/health",
 		healthcheckTimeout: 30,
 		replicas: { [amsterdam]: 1 },
+		// biome-ignore-start lint/style/useNamingConvention: environment variable names
 		env: {
-			// biome-ignore lint/style/useNamingConvention: environment variable name
 			API_URL: "https://api.markus-azer.com",
-			// biome-ignore lint/style/useNamingConvention: environment variable name
 			PUBLIC_API_URL: "https://api.markus-azer.com",
-			// biome-ignore lint/style/useNamingConvention: environment variable name
 			SITE_HANDLE: "markus-azer",
 		},
+		// biome-ignore-end lint/style/useNamingConvention: environment variable names
 	});
 }
