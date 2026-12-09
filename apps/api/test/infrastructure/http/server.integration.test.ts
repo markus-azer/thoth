@@ -108,7 +108,7 @@ describe("HttpServer", () => {
 		);
 
 		expect(res.status).toBe(200);
-		expect(res.body.resource).toBeDefined();
+		expect(res.body.resource).toBe(env.BETTER_AUTH_URL);
 	});
 
 	describe("MCP", () => {

@@ -32,11 +32,13 @@ export class AuthController {
 	}
 
 	// The plugin drops the basePath from the issuer, so pass the full server.
+	// MCP clients expect the resource to be this origin.
 	protectedResourceMetadata = async (
 		_req: Request,
 		res: Response,
 	): Promise<void> => {
 		const metadata = await this.resourceClient.getProtectedResourceMetadata({
+			resource: env.BETTER_AUTH_URL,
 			authorization_servers: [AUTH_SERVER],
 		});
 		res.json(metadata);
