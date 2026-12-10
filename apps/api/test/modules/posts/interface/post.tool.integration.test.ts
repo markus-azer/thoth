@@ -79,13 +79,15 @@ describe("PostTool", () => {
 
 		const summaries = readJson(result.content);
 		expect(summaries).toEqual([
-			expect.objectContaining({
+			{
 				slug: "hello-world",
 				title: "Hello world",
+				summary: "A first post.",
+				coverUrl: null,
+				tags: ["intro"],
 				publishedAt: "2026-01-02T00:00:00.000Z",
-			}),
+			},
 		]);
-		expect(summaries[0]).not.toHaveProperty("body");
 		expect(service.listPublished).toHaveBeenCalledWith("markus-azer");
 	});
 
