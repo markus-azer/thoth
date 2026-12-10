@@ -8,14 +8,15 @@ import { Bio } from "~/modules/bio/domain/bio";
 const setup = () => {
 	const findByHandle = vi.fn();
 	const findById = vi.fn();
+	const findByUserId = vi.fn();
 	const insert = vi.fn();
 	const update = vi.fn();
 	const ids = { next: vi.fn().mockReturnValue("new-id") };
 	const service = new BioService(
-		{ findByHandle, findById, insert, update },
+		{ findByHandle, findById, findByUserId, insert, update },
 		ids,
 	);
-	return { service, findByHandle, findById, insert, update, ids };
+	return { service, findByHandle, findById, findByUserId, insert, update, ids };
 };
 
 const sampleBio = new Bio({
@@ -50,6 +51,27 @@ describe("BioService", () => {
 		findById.mockResolvedValue(null);
 
 		await expect(service.getById("ghost")).rejects.toMatchObject({
+			code: ErrorCode.BIO_NOT_FOUND,
+		});
+	});
+
+	it("getByUser returns the caller's bio", async () => {
+		const { service, findByUserId } = setup();
+		findByUserId.mockResolvedValue(sampleBio);
+
+		const bio = await service.getByUser("u1");
+
+		expect(bio).toBe(sampleBio);
+		expect(findByUserId).toHaveBeenCalledWith("u1");
+	});
+
+	it("getByUser with no bio → NOT_FOUND", async () => {
+		const { service, findByUserId } = setup();
+		findByUserId.mockResolvedValue(null);
+
+		const getting = service.getByUser("u1");
+
+		await expect(getting).rejects.toMatchObject({
 			code: ErrorCode.BIO_NOT_FOUND,
 		});
 	});

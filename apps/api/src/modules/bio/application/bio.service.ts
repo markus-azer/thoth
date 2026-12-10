@@ -35,6 +35,17 @@ export class BioService {
 		throw new NotFound(ErrorCode.BIO_NOT_FOUND, `No bio found for id "${id}"`);
 	}
 
+	async getByUser(userId: string): Promise<Bio> {
+		const bio = await this.repo.findByUserId(userId);
+
+		if (bio) return bio;
+
+		throw new NotFound(
+			ErrorCode.BIO_NOT_FOUND,
+			"You have no bio yet. Create it first.",
+		);
+	}
+
 	async create(userId: string, input: BioInputDTO): Promise<Bio> {
 		const bio = await this.rejectTakenHandle(input.handle, () =>
 			this.repo.insert(userId, { id: this.ids.next(), ...input }),

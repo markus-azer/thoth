@@ -23,6 +23,8 @@ export interface BioRepository {
 
 	findById(id: string): Promise<Bio | null>;
 
+	findByUserId(userId: string): Promise<Bio | null>;
+
 	// null when the caller already has a bio.
 	insert(userId: string, bio: NewBio): Promise<Bio | null>;
 
