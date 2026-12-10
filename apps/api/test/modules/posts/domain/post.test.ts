@@ -98,12 +98,6 @@ describe("Post", () => {
 		expect(edited.updatedAt).toEqual(now);
 	});
 
-	it("rejects a blank title", () => {
-		const creating = () => draftPost({ title: "  " });
-
-		expect(creating).toThrow();
-	});
-
 	it("rejects a non-draft with no date", () => {
 		const creating = () => draftPost({ status: "published" });
 

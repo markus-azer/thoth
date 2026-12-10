@@ -29,10 +29,6 @@ export class Post {
 	declare readonly updatedAt: Date;
 
 	constructor(props: PostProps) {
-		Post.requireNonBlank(props.title, "title");
-		Post.requireNonBlank(props.summary, "summary");
-		Post.requireNonBlank(props.body, "body");
-
 		if (props.status !== "draft" && props.publishedAt === null) {
 			throw new Error("A post that left draft must have a publishedAt");
 		}
@@ -75,9 +71,5 @@ export class Post {
 
 	unpublish(now: Date): Post {
 		return new Post({ ...this, status: "draft", updatedAt: now });
-	}
-
-	private static requireNonBlank(value: string, field: string): void {
-		if (!value.trim()) throw new Error(`Post ${field} must not be blank`);
 	}
 }
