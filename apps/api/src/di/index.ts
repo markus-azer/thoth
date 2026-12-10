@@ -10,6 +10,7 @@ import {
 	HttpServer,
 	McpRouter,
 	MetricsServer,
+	PostRouter,
 	WelcomeRouter,
 } from "~/infrastructure/http/index";
 import { McpTool, PrivateToolNames } from "~/infrastructure/mcp/index";
@@ -59,6 +60,7 @@ import {
 import { PostgresDbProbe } from "~/modules/health/infrastructure/health.pg-probe";
 import {
 	AuthorRepository,
+	PostController,
 	PostRepository,
 	PostService,
 	PostTool,
@@ -107,6 +109,8 @@ export async function createContainer(): Promise<Container> {
 	container.bind(BioService).toSelf().inSingletonScope();
 
 	// posts module
+	container.bind(PostRouter).toSelf().inSingletonScope();
+	container.bind(PostController).toSelf().inSingletonScope();
 	container.bind(McpTool).to(PostTool).inSingletonScope();
 	container.bind(PostRepository).to(PostgresPostRepository).inSingletonScope();
 	container.bind(AuthorRepository).to(BioAuthorRepository).inSingletonScope();

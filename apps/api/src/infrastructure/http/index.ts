@@ -5,5 +5,6 @@ export { AuthRouter } from "./routes/auth.router";
 export { BioRouter } from "./routes/bio.router";
 export { HealthRouter } from "./routes/health.router";
 export { McpRouter } from "./routes/mcp.router";
+export { PostRouter } from "./routes/post.router";
 export { WelcomeRouter } from "./routes/welcome.router";
 export { HttpServer } from "./server";
