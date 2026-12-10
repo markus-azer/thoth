@@ -9,7 +9,7 @@ related: [bio, mcp, database]
 # Posts
 
 Articles that belong to a bio, written in markdown.
-Seven MCP tools and two HTTP routes.
+Eight MCP tools and two HTTP routes.
 `get_posts` and `get_post` are public.
 The write tools are private and act on the caller's own posts: `create_post`, `update_post`, `rename_post`, `publish_post`, `unlist_post` and `unpublish_post`.
 `GET /posts/:handle` and `GET /posts/:handle/:slug` are public.
