@@ -17,6 +17,10 @@ describe("Post", () => {
 		expect(edited.body).toBe(draft.body);
 		expect(edited.coverUrl).toBe(draft.coverUrl);
 		expect(edited.tags).toEqual(draft.tags);
+		expect(edited.slug).toBe(draft.slug);
+		expect(edited.status).toBe(draft.status);
+		expect(edited.publishedAt).toEqual(draft.publishedAt);
+		expect(edited.createdAt).toEqual(draft.createdAt);
 	});
 
 	it("RULE-POST-017: `rename_post` gives a draft a new slug.", () => {
