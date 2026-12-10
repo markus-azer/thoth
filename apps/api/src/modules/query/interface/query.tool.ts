@@ -4,6 +4,14 @@ import type { McpRequestContext, McpTool } from "~/infrastructure/mcp/index";
 import { QueryInputSchema } from "../application/query.dto";
 import { QueryRunner } from "../application/query.runner";
 
+// TODO: Need scalable solution: research ontology or pg descriptions.
+const description = [
+	"Run one read-only Postgres SELECT over the caller's own data.",
+	"Tables:",
+	"- feedback (id, message, name, topic, email, created_at)",
+	"- posts (id, slug, title, summary, body, cover_url, tags, status, published_at, created_at, updated_at)",
+].join("\n");
+
 @injectable()
 export class QueryTool implements McpTool {
 	constructor(@inject(QueryRunner) private readonly runner: QueryRunner) {}
@@ -12,9 +20,7 @@ export class QueryTool implements McpTool {
 		server.registerTool(
 			"query",
 			{
-				// TODO: Need scalable solution: research ontology or pg descriptions.
-				description:
-					"Run one read-only Postgres SELECT over the caller's own data. Tables: feedback (id, message, name, topic, email, created_at).",
+				description,
 				inputSchema: QueryInputSchema.shape,
 			},
 			async ({ sql }) => {

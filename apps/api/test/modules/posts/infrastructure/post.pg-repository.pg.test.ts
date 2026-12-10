@@ -4,9 +4,11 @@ import { Postgres } from "~/infrastructure/db/index";
 import { SlugTaken } from "~/modules/posts/application/post.repository";
 import type { Post } from "~/modules/posts/domain/post";
 import { PostgresPostRepository } from "~/modules/posts/infrastructure/post.pg-repository";
+import { PostgresQueryRunner } from "~/modules/query/infrastructure/query.pg-runner";
 import { draftPost } from "../post.fixture";
 
 const userId = "posts-test-user";
+const otherUserId = "posts-test-other-user";
 
 const db = new Postgres();
 const repo = new PostgresPostRepository(db);
@@ -56,7 +58,9 @@ describe("PostgresPostRepository", () => {
 		await addPost("draft", january(4));
 	});
 
-	afterEach(() => db.query(`DELETE FROM "user" WHERE id = $1`, [userId]));
+	afterEach(() =>
+		db.query(`DELETE FROM "user" WHERE id = ANY($1)`, [[userId, otherUserId]]),
+	);
 
 	afterAll(() => db.stop());
 
@@ -114,6 +118,28 @@ describe("PostgresPostRepository", () => {
 		const inserting = repo.insert(clash);
 
 		await expect(inserting).rejects.toBeInstanceOf(SlugTaken);
+	});
+
+	it("RULE-POST-022: `query` shows the caller only their own posts.", async () => {
+		await addUser(otherUserId);
+
+		const theirs = draftPost({
+			id: nextId(),
+			userId: otherUserId,
+			slug: "theirs",
+		});
+		await repo.insert(theirs);
+
+		const runner = new PostgresQueryRunner(db);
+		const sql = "select slug from posts order by slug";
+
+		const rows = await runner.run(userId, sql);
+
+		expect(rows).toEqual([
+			{ slug: "draft" },
+			{ slug: "published" },
+			{ slug: "unlisted" },
+		]);
 	});
 
 	it("insert then save round-trips every field, tags included", async () => {
