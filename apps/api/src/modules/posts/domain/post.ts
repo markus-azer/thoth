@@ -21,7 +21,7 @@ export class Post {
 	declare readonly summary: string;
 	declare readonly body: string;
 	declare readonly coverUrl: string | null;
-	declare readonly tags: string[];
+	declare readonly tags: readonly string[];
 	declare readonly status: PostStatus;
 	// Set once, when the post first leaves draft. It also locks the slug.
 	declare readonly publishedAt: Date | null;
