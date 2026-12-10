@@ -22,6 +22,10 @@ const setup = () => {
 		getPublic: vi.fn().mockResolvedValue(post),
 		create: vi.fn().mockResolvedValue(post),
 		update: vi.fn().mockResolvedValue(post),
+		rename: vi.fn().mockResolvedValue(post),
+		publish: vi.fn().mockResolvedValue(post),
+		unlist: vi.fn().mockResolvedValue(post),
+		unpublish: vi.fn().mockResolvedValue(post),
 	};
 
 	const tool = new PostTool(service as unknown as PostService);
@@ -119,5 +123,33 @@ describe("PostTool", () => {
 			slug: "hello-world",
 			title: "New title",
 		});
+	});
+
+	it("rename_post passes the caller and the new slug to the service", async () => {
+		const { tool, service } = setup();
+		const client = await connectMcp({ principal }, tool);
+
+		await client.callTool({
+			name: "rename_post",
+			arguments: { slug: "hello-world", newSlug: "renamed" },
+		});
+
+		expect(service.rename).toHaveBeenCalledWith("u1", {
+			slug: "hello-world",
+			newSlug: "renamed",
+		});
+	});
+
+	it.each([
+		["publish_post", "publish"],
+		["unlist_post", "unlist"],
+		["unpublish_post", "unpublish"],
+	] as const)("%s calls service.%s for the caller", async (name, method) => {
+		const { tool, service } = setup();
+		const client = await connectMcp({ principal }, tool);
+
+		await client.callTool({ name, arguments: { slug: "hello-world" } });
+
+		expect(service[method]).toHaveBeenCalledWith("u1", "hello-world");
 	});
 });
