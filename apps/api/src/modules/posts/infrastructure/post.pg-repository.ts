@@ -1,6 +1,10 @@
 import { inject, injectable } from "inversify";
 import { isUniqueViolation, Postgres } from "~/infrastructure/db/index";
-import { type PostRepository, SlugTaken } from "../application/post.repository";
+import {
+	PostChanged,
+	type PostRepository,
+	SlugTaken,
+} from "../application/post.repository";
 import { Post, type PostProps } from "../domain/post";
 
 @injectable()
@@ -90,9 +94,10 @@ export class PostgresPostRepository implements PostRepository {
 		}
 	}
 
-	async save(post: Post): Promise<void> {
+	// TODO: Use a version column for optimistic locking instead of updated_at.
+	async save(post: Post, readAt: Date): Promise<void> {
 		try {
-			await this.db.query(
+			const rows = await this.db.query(
 				`UPDATE posts
 					SET
 						slug = $2,
@@ -104,7 +109,8 @@ export class PostgresPostRepository implements PostRepository {
 						status = $8,
 						published_at = $9,
 						updated_at = $10
-					WHERE id = $1`,
+					WHERE id = $1 AND updated_at = $11
+					RETURNING id`,
 				[
 					post.id,
 					post.slug,
@@ -116,8 +122,11 @@ export class PostgresPostRepository implements PostRepository {
 					post.status,
 					post.publishedAt,
 					post.updatedAt,
+					readAt,
 				],
 			);
+
+			if (rows.length === 0) throw new PostChanged();
 		} catch (err) {
 			throw this.slugTakenOr(err);
 		}
