@@ -57,6 +57,14 @@ import {
 	HealthService,
 } from "~/modules/health/index";
 import { PostgresDbProbe } from "~/modules/health/infrastructure/health.pg-probe";
+import {
+	AuthorRepository,
+	PostRepository,
+	PostService,
+	PostTool,
+} from "~/modules/posts/index";
+import { PostgresPostRepository } from "~/modules/posts/infrastructure/post.pg-repository";
+import { BioAuthorRepository } from "~/modules/posts/infrastructure/posts.bio-author-repository";
 import { QueryRunner, QueryTool } from "~/modules/query/index";
 import { PostgresQueryRunner } from "~/modules/query/infrastructure/query.pg-runner";
 
@@ -98,6 +106,12 @@ export async function createContainer(): Promise<Container> {
 	container.bind(BioRepository).to(PostgresBioRepository).inSingletonScope();
 	container.bind(BioService).toSelf().inSingletonScope();
 
+	// posts module
+	container.bind(McpTool).to(PostTool).inSingletonScope();
+	container.bind(PostRepository).to(PostgresPostRepository).inSingletonScope();
+	container.bind(AuthorRepository).to(BioAuthorRepository).inSingletonScope();
+	container.bind(PostService).toSelf().inSingletonScope();
+
 	// agent module
 	container.bind(AgentRouter).toSelf().inSingletonScope();
 	container.bind(AgentController).toSelf().inSingletonScope();
@@ -127,7 +141,19 @@ export async function createContainer(): Promise<Container> {
 	// The tool names that require auth. Each module registers its own.
 	container
 		.bind(PrivateToolNames)
-		.toConstantValue(new Set<string>(["create_bio", "update_bio", "query"]));
+		.toConstantValue(
+			new Set<string>([
+				"create_bio",
+				"update_bio",
+				"query",
+				"create_post",
+				"update_post",
+				"rename_post",
+				"publish_post",
+				"unlist_post",
+				"unpublish_post",
+			]),
+		);
 
 	return container;
 }
