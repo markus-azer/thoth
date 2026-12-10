@@ -57,6 +57,13 @@ import {
 	HealthService,
 } from "~/modules/health/index";
 import { PostgresDbProbe } from "~/modules/health/infrastructure/health.pg-probe";
+import {
+	AuthorRepository,
+	PostRepository,
+	PostService,
+} from "~/modules/posts/index";
+import { PostgresPostRepository } from "~/modules/posts/infrastructure/post.pg-repository";
+import { BioAuthorRepository } from "~/modules/posts/infrastructure/posts.bio-author-repository";
 import { QueryRunner, QueryTool } from "~/modules/query/index";
 import { PostgresQueryRunner } from "~/modules/query/infrastructure/query.pg-runner";
 
@@ -97,6 +104,11 @@ export async function createContainer(): Promise<Container> {
 	container.bind(McpTool).to(BioTool).inSingletonScope();
 	container.bind(BioRepository).to(PostgresBioRepository).inSingletonScope();
 	container.bind(BioService).toSelf().inSingletonScope();
+
+	// posts module
+	container.bind(PostRepository).to(PostgresPostRepository).inSingletonScope();
+	container.bind(AuthorRepository).to(BioAuthorRepository).inSingletonScope();
+	container.bind(PostService).toSelf().inSingletonScope();
 
 	// agent module
 	container.bind(AgentRouter).toSelf().inSingletonScope();

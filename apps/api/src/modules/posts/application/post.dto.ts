@@ -1,8 +1,5 @@
 import { HandleSchema } from "@thoth/utils/handle";
 import { z } from "@thoth/utils/zod";
-import { POST_STATUSES } from "../domain/post";
-
-const StatusSchema = z.enum(POST_STATUSES);
 
 const PostFields = z.object({
 	slug: HandleSchema,
@@ -13,14 +10,14 @@ const PostFields = z.object({
 	tags: z.array(HandleSchema.max(30)).max(5),
 });
 
-export const CreatePostSchema = PostFields.extend({
+const CreatePostSchema = PostFields.extend({
 	coverUrl: PostFields.shape.coverUrl.default(null),
 	tags: PostFields.shape.tags.default([]),
 }).openapi("CreatePost");
 
 export type CreatePostDTO = z.infer<typeof CreatePostSchema>;
 
-export const UpdatePostSchema = z.object({
+const UpdatePostSchema = z.object({
 	slug: HandleSchema,
 	title: PostFields.shape.title.exactOptional(),
 	summary: PostFields.shape.summary.exactOptional(),
@@ -31,26 +28,9 @@ export const UpdatePostSchema = z.object({
 
 export type UpdatePostDTO = z.infer<typeof UpdatePostSchema>;
 
-export const RenamePostSchema = z.object({
+const RenamePostSchema = z.object({
 	slug: HandleSchema,
 	newSlug: HandleSchema,
 });
 
 export type RenamePostDTO = z.infer<typeof RenamePostSchema>;
-
-export const PostParamsSchema = z.object({
-	handle: HandleSchema,
-	slug: HandleSchema,
-});
-
-export const PostSchema = PostFields.extend({
-	status: StatusSchema,
-	publishedAt: z.date().nullable(),
-	updatedAt: z.date(),
-}).openapi("Post");
-
-export const PostSummarySchema = PostSchema.omit({
-	body: true,
-	status: true,
-	updatedAt: true,
-}).openapi("PostSummary");
