@@ -20,8 +20,8 @@ const service = {
 
 		return [post];
 	},
-	getPublic: async (_handle: string | undefined, slug: string) => {
-		if (slug === post.slug) return post;
+	getPublic: async (handle: string | undefined, slug: string) => {
+		if (handle === "ada" && slug === post.slug) return post;
 
 		throw new NotFound(ErrorCode.POST_NOT_FOUND, "No post");
 	},
