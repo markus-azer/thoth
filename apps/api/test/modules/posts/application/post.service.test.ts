@@ -143,7 +143,7 @@ describe("PostService", () => {
 
 		expect(saved.coverUrl).toBe("https://example.com/cover.png");
 		expect(saved.title).toBe(draft.title);
-		expect(posts.save).toHaveBeenCalledWith(saved);
+		expect(posts.save).toHaveBeenCalledWith(saved, draft.updatedAt);
 	});
 
 	it("publish saves the published post", async () => {
@@ -153,6 +153,6 @@ describe("PostService", () => {
 		const saved = await service.publish("u1", "hello-world");
 
 		expect(saved.status).toBe("published");
-		expect(posts.save).toHaveBeenCalledWith(saved);
+		expect(posts.save).toHaveBeenCalledWith(saved, draft.updatedAt);
 	});
 });

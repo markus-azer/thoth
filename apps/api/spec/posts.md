@@ -51,6 +51,7 @@ Semantic states, not the literal MCP response.
 - NOT_FOUND. No bio or no post matches. On HTTP, 404 with code `POST_NOT_FOUND`.
 - SLUG_TAKEN. The owner already has a post with that slug.
 - SLUG_LOCKED. The post left draft, so its slug is fixed.
+- CHANGED. The post changed after it was read.
 - INVALID_INPUT. Schema validation rejects the call before the handler runs.
 
 ## Rules
@@ -72,3 +73,4 @@ Semantic states, not the literal MCP response.
 - [RULE-POST-019] `publish_post` or `unlist_post` on a draft sets the date.
 - [RULE-POST-020] Later status changes keep the date.
 - [RULE-POST-021] Another owner's slug → NOT_FOUND.
+- [RULE-POST-023] A write based on an old read → CHANGED.

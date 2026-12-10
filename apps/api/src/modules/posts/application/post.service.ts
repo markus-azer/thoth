@@ -82,7 +82,7 @@ export class PostService {
 		const post = await this.getMine(userId, slug);
 		const edited = post.edit(content, new Date());
 
-		await this.posts.save(edited);
+		await this.posts.save(edited, post.updatedAt);
 		return edited;
 	}
 
@@ -91,7 +91,7 @@ export class PostService {
 
 		try {
 			const renamed = post.rename(input.newSlug, new Date());
-			await this.posts.save(renamed);
+			await this.posts.save(renamed, post.updatedAt);
 			return renamed;
 		} catch (err) {
 			if (err instanceof SlugLocked) {
@@ -116,7 +116,7 @@ export class PostService {
 		const post = await this.getMine(userId, slug);
 		const published = post.publish(new Date());
 
-		await this.posts.save(published);
+		await this.posts.save(published, post.updatedAt);
 		return published;
 	}
 
@@ -124,7 +124,7 @@ export class PostService {
 		const post = await this.getMine(userId, slug);
 		const unlisted = post.unlist(new Date());
 
-		await this.posts.save(unlisted);
+		await this.posts.save(unlisted, post.updatedAt);
 		return unlisted;
 	}
 
@@ -132,7 +132,7 @@ export class PostService {
 		const post = await this.getMine(userId, slug);
 		const draft = post.unpublish(new Date());
 
-		await this.posts.save(draft);
+		await this.posts.save(draft, post.updatedAt);
 		return draft;
 	}
 }

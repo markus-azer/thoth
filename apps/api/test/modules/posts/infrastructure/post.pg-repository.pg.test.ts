@@ -1,7 +1,10 @@
 import "reflect-metadata";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Postgres } from "~/infrastructure/db/index";
-import { SlugTaken } from "~/modules/posts/application/post.repository";
+import {
+	PostChanged,
+	SlugTaken,
+} from "~/modules/posts/application/post.repository";
 import type { Post } from "~/modules/posts/domain/post";
 import { PostgresPostRepository } from "~/modules/posts/infrastructure/post.pg-repository";
 import { draftPost } from "../post.fixture";
@@ -33,7 +36,7 @@ const addPost = async (slug: string, at: Date, change = keepDraft) => {
 	await repo.insert(draft);
 
 	const saved = change(draft, at);
-	await repo.save(saved);
+	await repo.save(saved, draft.updatedAt);
 
 	return saved;
 };
@@ -114,6 +117,15 @@ describe("PostgresPostRepository", () => {
 		const inserting = repo.insert(clash);
 
 		await expect(inserting).rejects.toBeInstanceOf(SlugTaken);
+	});
+
+	it("RULE-POST-023: A write based on an old read → CHANGED.", async () => {
+		const draft = await addPost("stale", january(7));
+		const stale = draft.edit({ title: "Stale" }, january(8));
+
+		const saving = repo.save(stale, january(1));
+
+		await expect(saving).rejects.toBeInstanceOf(PostChanged);
 	});
 
 	it("insert then save round-trips every field, tags included", async () => {
