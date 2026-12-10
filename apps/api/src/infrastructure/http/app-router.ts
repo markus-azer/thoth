@@ -19,6 +19,7 @@ import { AuthRouter } from "./routes/auth.router";
 import { BioRouter } from "./routes/bio.router";
 import { HealthRouter } from "./routes/health.router";
 import { McpRouter } from "./routes/mcp.router";
+import { PostRouter } from "./routes/post.router";
 import { WelcomeRouter } from "./routes/welcome.router";
 
 @injectable()
@@ -27,6 +28,7 @@ export class AppRouter {
 		@inject(WelcomeRouter) private readonly welcomeRouter: WelcomeRouter,
 		@inject(HealthRouter) private readonly healthRouter: HealthRouter,
 		@inject(BioRouter) private readonly bioRouter: BioRouter,
+		@inject(PostRouter) private readonly postRouter: PostRouter,
 		@inject(AgentRouter) private readonly agentRouter: AgentRouter,
 		@inject(McpRouter) private readonly mcpRouter: McpRouter,
 		@inject(AuthRouter) private readonly authRouter: AuthRouter,
@@ -45,6 +47,7 @@ export class AppRouter {
 		app.use("/", this.welcomeRouter.routes);
 		app.use("/health", this.healthRouter.routes);
 		app.use("/bio", this.bioRouter.routes);
+		app.use("/posts", this.postRouter.routes);
 		app.use("/threads", express.json(), this.agentRouter.routes);
 		app.use("/", this.authRouter.routes);
 		app.use(

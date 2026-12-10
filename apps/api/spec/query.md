@@ -38,4 +38,4 @@ Semantic states, not the literal MCP response.
 
 ## Exposed
 
-`feedback`. To expose a table, grant `SELECT` to `llm_reader` and add an owner policy.
+`feedback` and `posts`. To expose a table, grant `SELECT` to `llm_reader` and add an owner policy.

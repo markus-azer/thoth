@@ -262,5 +262,32 @@ describe("HttpServer", () => {
 				expect(onBareNoToken.status).toBe(401);
 			}
 		});
+
+		it("RULE-POST-011: The write tools are private.", async () => {
+			const call = (name: string, path: string) =>
+				request(base).post(path).send({
+					jsonrpc: "2.0",
+					id: 21,
+					method: "tools/call",
+					params: { name },
+				});
+
+			const writeTools = [
+				"create_post",
+				"update_post",
+				"rename_post",
+				"publish_post",
+				"unlist_post",
+				"unpublish_post",
+			];
+
+			for (const name of writeTools) {
+				const onHandle = await call(name, "/mcp/markus-azer");
+				const onBareNoToken = await call(name, "/mcp");
+
+				expect(onHandle.status).toBe(404);
+				expect(onBareNoToken.status).toBe(401);
+			}
+		});
 	});
 });
