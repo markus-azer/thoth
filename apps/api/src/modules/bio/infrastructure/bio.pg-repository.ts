@@ -58,6 +58,17 @@ export class PostgresBioRepository implements BioRepository {
 		return row ? new Bio(row) : null;
 	}
 
+	async findByUserId(userId: string): Promise<Bio | null> {
+		const [row] = await this.db.query<BioRow>(
+			`SELECT ${this.columns}
+				FROM bio
+				WHERE user_id = $1`,
+			[userId],
+		);
+
+		return row ? new Bio(row) : null;
+	}
+
 	async insert(userId: string, bio: NewBio): Promise<Bio | null> {
 		const row = await this.write(
 			`INSERT INTO bio (id, user_id, handle, name, headline, about, created_at, updated_at)
