@@ -108,7 +108,7 @@ describe("PostgresPostRepository", () => {
 		expect(post).toBeNull();
 	});
 
-	it("insert maps posts_bio_slug_key to SlugTaken", async () => {
+	it("insert maps posts_user_slug_key to SlugTaken", async () => {
 		const clash = draftPost({ id: nextId(), userId, slug: "published" });
 
 		const inserting = repo.insert(clash);
