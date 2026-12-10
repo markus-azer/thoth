@@ -1,4 +1,4 @@
-export const POST_STATUSES = ["draft", "published", "unlisted"] as const;
+const POST_STATUSES = ["draft", "published", "unlisted"] as const;
 
 export type PostStatus = (typeof POST_STATUSES)[number];
 
