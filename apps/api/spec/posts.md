@@ -48,7 +48,7 @@ Semantic states, not the literal MCP response.
 - FOUND. The post or the list.
 - CREATED. `create_post` returns a confirmation.
 - UPDATED. The other write tools return a confirmation.
-- NOT_FOUND. No bio or no post matches. On HTTP, 404 with code `POST_NOT_FOUND`.
+- NOT_FOUND. No bio or no post matches. On HTTP, 404.
 - SLUG_TAKEN. The owner already has a post with that slug.
 - SLUG_LOCKED. The post left draft, so its slug is fixed.
 - CHANGED. The post changed after it was read.
@@ -79,3 +79,5 @@ Semantic states, not the literal MCP response.
 - [RULE-POST-021] Another owner's slug → NOT_FOUND.
 - [RULE-POST-022] `query` shows the caller only their own posts.
 - [RULE-POST-023] A write based on an old read → CHANGED.
+- [RULE-POST-024] An unknown handle on HTTP → 404 with code `BIO_NOT_FOUND`.
+- [RULE-POST-025] An unknown slug on HTTP → 404 with code `POST_NOT_FOUND`.

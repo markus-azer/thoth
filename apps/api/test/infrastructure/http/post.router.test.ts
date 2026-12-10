@@ -13,7 +13,13 @@ const publishedAt = new Date("2026-01-02T00:00:00Z");
 const post = draftPost().unlist(publishedAt);
 
 const service = {
-	listPublished: async () => [post],
+	listPublished: async (handle: string | undefined) => {
+		if (handle === "ghost") {
+			throw new NotFound(ErrorCode.BIO_NOT_FOUND, "No bio");
+		}
+
+		return [post];
+	},
 	getPublic: async (_handle: string | undefined, slug: string) => {
 		if (slug === post.slug) return post;
 
@@ -57,7 +63,16 @@ describe("PostRouter", () => {
 		});
 	});
 
-	it("unknown slug returns 404 with POST_NOT_FOUND", async () => {
+	it("RULE-POST-024: An unknown handle on HTTP → 404 with code `BIO_NOT_FOUND`.", async () => {
+		const app = buildApp();
+
+		const res = await request(app).get("/posts/ghost");
+
+		expect(res.status).toBe(404);
+		expect(res.body.code).toBe("BIO_NOT_FOUND");
+	});
+
+	it("RULE-POST-025: An unknown slug on HTTP → 404 with code `POST_NOT_FOUND`.", async () => {
 		const app = buildApp();
 
 		const res = await request(app).get("/posts/ada/ghost");
