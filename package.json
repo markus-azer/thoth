@@ -48,7 +48,7 @@
 		"railway": "3.20.3",
 		"sdd-spec-check": "0.1.1",
 		"secretlint": "14.1.0",
-		"turbo": "2.11.13",
+		"turbo": "2.11.14",
 		"typescript": "6.0.3"
 	}
 }
